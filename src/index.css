@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  /* Reference dark charcoal-slate surfaces (#07131d / #0b1620 / #111f2b) */
+  --color-navy-950: #07131d;
+  --color-navy-900: #0b1620;
+  --color-navy-800: #111f2b;
+  --color-navy-700: #1e293b;
+
+  /* Reference crimson medical accent mapped across primary tokens */
+  --color-royal-700: #dc2626;
+  --color-royal-600: #b91c1c;
+  --color-royal-50: #fef2f2;
+
+  /* Secondary harmonized crimson-slate tone (keeps dual brands cohesive) */
+  --color-teal-800: #991b1b;
+  --color-teal-700: #dc2626;
+  --color-teal-600: #ef4444;
+  --color-teal-50: #fef2f2;
+
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-mist: #e2e8f0;
+
+  /* Reference crisp system geometric sans stack */
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-card: 0 1px 3px rgba(7, 19, 29, 0.05), 0 12px 30px -14px rgba(7, 19, 29, 0.09);
+  --shadow-card-hover: 0 10px 24px -8px rgba(7, 19, 29, 0.1), 0 22px 44px -16px rgba(220, 38, 38, 0.14);
+  --shadow-nav: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px -18px rgba(15, 23, 42, 0.15);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scrolling compatibility */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-medical-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+@keyframes pulse-glow-green {
+  0%, 100% {
+    box-shadow:
+      0 6px 18px rgba(37, 211, 102, 0.42),
+      0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 8px 26px rgba(37, 211, 102, 0.62),
+      0 0 0 9px rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% {
+    box-shadow:
+      0 6px 18px rgba(220, 38, 38, 0.45),
+      0 0 0 0 rgba(220, 38, 38, 0.58);
+  }
+  50% {
+    box-shadow:
+      0 8px 26px rgba(220, 38, 38, 0.68),
+      0 0 0 9px rgba(220, 38, 38, 0);
+  }
+}
+
+.float-glow-whatsapp {
+  animation: pulse-glow-green 2.3s ease-in-out infinite;
+}
+
+.float-glow-call {
+  animation: pulse-glow-red 2.3s ease-in-out 0.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-glow-whatsapp,
+  .float-glow-call {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}

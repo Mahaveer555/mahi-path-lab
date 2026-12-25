@@ -1,0 +1,5 @@
+# Update the Sitemap directive below once the final production domain is confirmed.
+User-agent: *
+Allow: /
+
+# Sitemap: https://YOUR-VERIFIED-DOMAIN.example/sitemap.xml
